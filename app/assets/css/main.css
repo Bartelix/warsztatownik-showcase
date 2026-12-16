@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@layer base {
+  a[href]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .record-list {
+    @apply grid grid-cols-1 gap-1.5;
+  }
+
+  .record-list > li {
+    @apply rounded-lg border border-default hover:bg-accented/60;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .search-result-move,
+  .search-result-enter-active {
+    transition: opacity 180ms ease-out, transform 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .search-result-leave-active {
+    position: absolute;
+    inset-inline: 0;
+    top: var(--search-leave-top);
+    transition: opacity 140ms ease-in;
+  }
+
+  .search-result-enter-from,
+  .search-result-leave-to {
+    opacity: 0;
+  }
+
+  .search-result-enter-from {
+    transform: translateY(4px);
+  }
+}
+
+@theme static {
+  --font-sans: 'Public Sans', sans-serif;
+
+  --color-green-50: #EFFDF5;
+  --color-green-100: #D9FBE8;
+  --color-green-200: #B3F5D1;
+  --color-green-300: #75EDAE;
+  --color-green-400: #00DC82;
+  --color-green-500: #00C16A;
+  --color-green-600: #00A155;
+  --color-green-700: #007F45;
+  --color-green-800: #016538;
+  --color-green-900: #0A5331;
+  --color-green-950: #052E16;
+}
