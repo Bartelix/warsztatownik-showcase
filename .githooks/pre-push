@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+# Git clients launched outside a terminal may omit Homebrew from PATH.
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+
+if command -v node >/dev/null 2>&1 && command -v pnpm >/dev/null 2>&1; then
+  set -- pnpm
+elif command -v node >/dev/null 2>&1 && command -v corepack >/dev/null 2>&1; then
+  set -- corepack pnpm
+elif command -v fnm >/dev/null 2>&1; then
+  set -- fnm exec --using=default -- corepack pnpm
+else
+  echo 'pre-push: nie znaleziono narzędzi Node.js. Uruchom git push w terminalu, w którym działa pnpm.' >&2
+  exit 127
+fi
+
+"$@" run lint
+"$@" run typecheck
+"$@" run build
